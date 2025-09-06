@@ -9,11 +9,13 @@ import {
   addComponentsDir,
   addComponent,
   addTemplate,
+  addServerHandler,
 } from '@nuxt/kit'
 import type { NuxtModule } from '@nuxt/schema'
 import type { Config } from 'svgo'
 import { type SvgLoaderOptions, svgLoader } from './loaders/vite'
 import { generateImportQueriesDts } from './gen'
+import { setupDevtools } from './devtools'
 
 export type { SvgLoaderOptions }
 
@@ -48,6 +50,7 @@ export const defaultSvgoConfig: Config = {
 export type ModuleOptions = SvgLoaderOptions & {
   /** Defaults to `svgo` */
   componentPrefix?: string
+  devtools?: boolean
   /** Generate TypeScript declaration for svg import queries (Vite.js only) */
   dts?: boolean
   global?: boolean
@@ -70,6 +73,7 @@ const nuxtSvgo: NuxtModule<ModuleOptions> = defineNuxtModule({
     customComponent: 'NuxtIcon',
     componentPrefix: 'svgo',
     dts: false,
+    devtools: true,
   },
   async setup(options, nuxt) {
     const { resolvePath, resolve } = createResolver(import.meta.url)
@@ -99,32 +103,38 @@ const nuxtSvgo: NuxtModule<ModuleOptions> = defineNuxtModule({
         }
       }
 
+      const iconPaths: Set<string> = new Set<string>()
+
       const autoPaths = Array.isArray(options.autoImportPath)
         ? options.autoImportPath
         : [options.autoImportPath]
 
       for (const autoPath of autoPaths) {
-        const iconPaths: string[] = []
-
         try {
           const iconPath = await resolvePath(autoPath)
-          iconPaths.push(iconPath)
+          iconPaths.add(iconPath)
         } catch (e) {
           console.error(`Error resolving module path "${autoPath}":`, e)
         }
 
         const appDir = nuxt.options.srcDir || nuxt.options.rootDir
-        iconPaths.push(join(appDir, autoPath.replace(/^\.\//, '')))
+        iconPaths.add(join(appDir, autoPath.replace(/^\.\//, '')))
 
         if (nuxt.options._layers) {
           for (const layer of nuxt.options._layers) {
             if (layer.config && layer.config.srcDir) {
-              iconPaths.push(join(layer.config.srcDir, autoPath.replace(/^\.\//, '')))
+              iconPaths.add(join(layer.config.srcDir, autoPath.replace(/^\.\//, '')))
             }
           }
         }
+      }
 
-        iconPaths.forEach(addIconComponentsDir)
+      for (const iconPath of iconPaths) {
+        addIconComponentsDir(iconPath)
+      }
+
+      if (options.devtools) {
+        setupDevtools(options, Array.from(iconPaths))
       }
     }
 

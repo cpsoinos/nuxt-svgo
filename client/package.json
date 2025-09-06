@@ -1,0 +1,17 @@
+{
+  "name": "nuxt-svgo-client",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt generate",
+    "dev": "nuxt dev --port 3300",
+    "preview": "nuxt preview"
+  },
+  "devDependencies": {
+    "nuxt": "^4.7.1"
+  },
+  "dependencies": {
+    "@nuxt/devtools-kit": "^3.4.4",
+    "@nuxt/devtools-ui-kit": "^3.4.4"
+  }
+}
