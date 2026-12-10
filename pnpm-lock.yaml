@@ -62,8 +62,8 @@ importers:
         specifier: ^4.4.4
         version: 4.7.1(36dcff5bb0d6205bf220641277dca5b2)
       pnpm:
-        specifier: 11.29.0
-        version: 11.29.0
+        specifier: 11.29.1
+        version: 11.29.1
       prettier:
         specifier: 3.10.1
         version: 3.10.1
@@ -4449,6 +4449,7 @@ packages:
   marked-terminal@7.3.0:
     resolution: {integrity: sha512-t4rBvPsHc57uE/2nJOLmMbZCQ4tgAccAED3ngXQqW6g+TxA488JzJ+FK3lQkzBQOI1mRV/r/Kq+1ZlJ4D0owQw==}
     engines: {node: '>=16.0.0'}
+    deprecated: Contains a bug, please upgrade to 7.3.1
     peerDependencies:
       marked: '>=1 <16'
 
@@ -5096,8 +5097,8 @@ packages:
     resolution: {integrity: sha512-Nc3IT5yHzflTfbjgqWcCPpo7DaKy4FnpB0l/zCAW0Tc7jxAiuqSxHasntB3D7887LSrA93kDJ9IXovxJYxyLCA==}
     engines: {node: '>=4'}
 
-  pnpm@11.29.0:
-    resolution: {integrity: sha512-2RP5s3zV/meABS6Al3Ttq7e9z2mm5tm4/Ts4vAUvqKfYkbbCAaOPtQSgf/zi5ejCYu9U+49X22LyLTU6MLyKlg==}
+  pnpm@11.29.1:
+    resolution: {integrity: sha512-wTrf2/a6mt25cUyk3JU4gZ1JwW7T8UL/HVCcJZ34JTePaISqbGc7DGfe1dCOfKXgUjk6TWOPcu85gUcpiYNscw==}
     engines: {node: '>=22.13'}
     hasBin: true
 
@@ -12449,7 +12450,7 @@ snapshots:
 
   pluralize@8.0.0: {}
 
-  pnpm@11.29.0: {}
+  pnpm@11.29.1: {}
 
   possible-typed-array-names@1.1.0: {}
 
