@@ -1,0 +1,40 @@
+/*
+ * Surface tokens for the nuxt-svgo devtools page.
+ * The devtools host toggles the `dark` class on <html>, so we key off that.
+ */
+:root {
+  --svgo-page: #f4f4f5;
+  --svgo-card: #ffffff;
+  --svgo-card-hover: #fafafa;
+  --svgo-border: rgba(0, 0, 0, 0.1);
+  --svgo-text: #18181b;
+  --svgo-muted: #52525b;
+  --svgo-accent: #15803d;
+  --svgo-tile: #f4f4f5;
+  --svgo-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+html.dark {
+  --svgo-page: #0e0e0e;
+  --svgo-card: #1c1c1e;
+  --svgo-card-hover: #26262a;
+  --svgo-border: rgba(255, 255, 255, 0.12);
+  --svgo-text: #f4f4f5;
+  --svgo-muted: #b1b1b8;
+  --svgo-accent: #4ade80;
+  --svgo-tile: #e8e8ea;
+  --svgo-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* Make the app fill the whole DevTools iframe */
+html,
+body,
+#__nuxt {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--svgo-page);
+  color: var(--svgo-text);
+}
