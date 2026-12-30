@@ -58,7 +58,7 @@ const nuxtSvgo: NuxtModule<ModuleOptions> = defineNuxtModule({
     name: 'nuxt-svgo',
     configKey: 'svgo',
     compatibility: {
-      nuxt: '^3.0.0 || ^4.0.0',
+      nuxt: '^3.0.0 || ^4.0.0 || ^5.0.0-0',
     },
   },
   defaults: {
