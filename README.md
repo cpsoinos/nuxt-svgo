@@ -398,7 +398,7 @@ Give a ⭐️ if this project helped you!
 
 ## 📝 License
 
-Copyright © 2026 [Corey Psoinos](https://github.com/cpsoinos).
+Copyright © 2027 [Corey Psoinos](https://github.com/cpsoinos).
 
 This project is [MIT](https://github.com/cpsoinos/nuxt-svgo/blob/main/LICENSE) licensed.
 
